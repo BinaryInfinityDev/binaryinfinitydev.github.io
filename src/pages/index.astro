@@ -6,7 +6,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 <Base>
   <section class="hero">
-    <p class="mono muted">01000010 01001001 · ∞</p>
+    <img class="mark theme-dark" src="/brand/mark-color-on-dark.svg" alt="" width="228" height="116" />
+    <img class="mark theme-light" src="/brand/mark-color-on-light.svg" alt="" width="228" height="116" />
     <h1>{SITE.name}</h1>
     <p class="lead">{SITE.tagline} A small independent studio publishing open source tools and libraries.</p>
     <p><a class="button" href="/projects/">See the projects</a></p>
@@ -25,6 +26,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 </Base>
 <style>
   .hero { padding: 3rem 0 2rem; }
+  .mark { width: 160px; height: auto; }
   .lead { font-size: 1.2rem; max-width: 40rem; }
   h3 { margin-top: 0; }
 </style>

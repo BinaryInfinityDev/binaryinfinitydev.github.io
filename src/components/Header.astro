@@ -10,9 +10,8 @@ const path = Astro.url.pathname;
 <header>
   <nav aria-label="Main">
     <a class="brand" href="/">
-      <!-- Logo placeholder: replace /logo-placeholder.svg with the final logo file. -->
-      <img src="/logo-placeholder.svg" alt="" width="32" height="32" />
-      <span>{SITE.shortName}</span>
+      <img class="theme-dark" src="/brand/wordmark-on-dark.svg" alt={SITE.name} width="265" height="48" />
+      <img class="theme-light" src="/brand/wordmark-on-light.svg" alt={SITE.name} width="265" height="48" />
     </a>
     <ul>
       {links.map((l) => (
@@ -24,7 +23,8 @@ const path = Astro.url.pathname;
 <style>
   header { border-bottom: 1px solid var(--border); }
   nav { max-width: var(--max); margin: 0 auto; padding: .9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-weight: 700; }
+  .brand { display: flex; align-items: center; }
+  .brand img { height: 48px; width: auto; }
   ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
   ul a { color: var(--muted); text-decoration: none; }
   ul a:hover, ul a[aria-current='page'] { color: var(--text); }

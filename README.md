@@ -14,7 +14,7 @@ npm run build    # output in dist/
 
 - Projects: add one Markdown file per project in `src/content/projects/` (see `example-project.md` for the fields).
 - Business details (name, tagline, public email, GitHub link): `src/site.ts`. Use business addresses only.
-- Logo: replace `public/logo-placeholder.svg` and `public/favicon.svg` with the final logo.
+- Logo and icons: `public/brand/` (wordmarks, marks, social image) and `public/` (favicons, app icons). Source kit and brand colors live with the logo files.
 
 ## Deploy
 
