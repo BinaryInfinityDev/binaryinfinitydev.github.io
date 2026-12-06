@@ -1,0 +1,31 @@
+---
+import { SITE } from '../site';
+const links = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="/">
+      <img class="theme-dark" src="/brand/wordmark-on-dark.svg" alt={SITE.name} width="265" height="48" />
+      <img class="theme-light" src="/brand/wordmark-on-light.svg" alt={SITE.name} width="265" height="48" />
+    </a>
+    <ul>
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<style>
+  header { border-bottom: 1px solid var(--border); }
+  nav { max-width: var(--max); margin: 0 auto; padding: .9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; }
+  .brand img { height: 48px; width: auto; }
+  ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+  ul a { color: var(--muted); text-decoration: none; }
+  ul a:hover, ul a[aria-current='page'] { color: var(--text); }
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base title="Contact">
+  <h1>Contact</h1>
+  <p>For questions about projects, collaboration, or anything else:</p>
+  <p class="card"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  <p class="muted">
+    Bug reports and feature requests are best filed as issues on the relevant repository at
+    <a href={SITE.github}>github.com/BinaryInfinityDev</a>.
+  </p>
+</Base>

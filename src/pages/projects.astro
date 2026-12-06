@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Open source projects published by Binary Infinity Development.">
+  <h1>Projects</h1>
+  <p class="muted">Open source work published under the BinaryInfinityDev GitHub organization.</p>
+  <div class="grid">
+    {projects.map((p) => (
+      <article class="card">
+        <h2>{p.data.title}</h2>
+        <p class="muted">{p.data.summary}</p>
+        <p>{p.data.tags.map((t) => <span class="tag">{t}</span>)} <span class="tag">{p.data.status}</span></p>
+        <p>
+          {p.data.repo && <a href={p.data.repo}>Source</a>}
+          {p.data.homepage && <> · <a href={p.data.homepage}>Website</a></>}
+        </p>
+      </article>
+    ))}
+  </div>
+</Base>
+<style> h2 { margin-top: 0; font-size: 1.25rem; } </style>

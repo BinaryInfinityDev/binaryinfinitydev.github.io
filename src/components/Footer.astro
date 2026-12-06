@@ -1,0 +1,12 @@
+---
+import { SITE } from '../site';
+const year = new Date().getFullYear();
+---
+<footer>
+  <p>© {year} {SITE.name}</p>
+  <p><a href={SITE.github}>GitHub</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; max-width: var(--max); width: 100%; margin: 0 auto; padding: 1.5rem 1.25rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  p { margin: 0; }
+</style>
